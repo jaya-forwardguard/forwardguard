@@ -19,4 +19,4 @@ Message: {msg}"""
         json={"model": "llama-3.3-70b-versatile",
               "messages": [{"role": "user", "content": prompt}]},
     )
-    st.write(r.json()["choices"][0]["message"]["content"])
+    st.write(r.json())
