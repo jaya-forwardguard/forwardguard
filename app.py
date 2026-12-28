@@ -19,4 +19,4 @@ Message: {msg}"""
         json={"model": "openai/gpt-oss-20b",
               "messages": [{"role": "user", "content": prompt}]},
     )
-    st.write(r.json()["choices"][0]["message"][content"])
+    st.write(r.json()["choices"][0]["message"]["content"])
