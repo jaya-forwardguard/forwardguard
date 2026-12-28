@@ -1,11 +1,22 @@
 import streamlit as st
-from google import genai
-client = genai.Client(api_key="AQ.Ab8RN6IO8Q-KwJG9Vw48JOh3jt2x8-cE3QHVvTyobgNp32o7iA")
+import requests
+
 st.title("ForwardGuard")
-lang = st.selectbox("Language",["Auto","Telugu","English","Hindi","Kannada","Malayalam"])
+lang = st.selectbox("Language", ["Auto", "English", "Telugu", "Hindi"])
 msg = st.text_area("paste forwarded message")
-if st.button("check"):
-    prompt = "Reply SAFE or SCAM in first line, then 3 simple ponits. Language:"+lang+". If Auto,usesame language as message. Family message are SAFE. Message:"+msg
-    response = client.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt)
-    box = st.error if "SCAM" in response.text else st.success
-    box(response.text)
+
+if st.button("check") and msg:
+    prompt = f"""You are ForwardGuard. Check this forwarded message.
+Reply in {lang} language (if Auto, use the message language).
+Give: 1) Verdict: SAFE / SUSPICIOUS / SCAM
+2) Why, in 2-3 simple lines
+3) What to do
+
+Message: {msg}"""
+    r = requests.post(
+        "https://api.groq.com/openai/v1/chat/completions",
+        headers={"Authorization": f"Bearer {st.secrets['GROQ_API_KEY']}"},
+        json={"model": "llama-3.3-70b-versatile",
+              "messages": [{"role": "user", "content": prompt}]},
+    )
+    st.write(r.json()["choices"][0]["message"]["content"])
