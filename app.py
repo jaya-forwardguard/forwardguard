@@ -89,8 +89,8 @@ if audio:
         r = requests.post(
             "https://api.groq.com/openai/v1/chat/completions",
             headers={"Authorization": f"Bearer {st.secrets['GROQ_API_KEY']}"},
-            json={"model": "openai/gpt-oss-20b", "max_tokens": 300,
-                  "messages": [{"role": "user", "content": f"Check this voice call message. First line SAFE, SUSPICIOUS or SCAM. Then 3 short reasons in simple {lang}:  {text}"}]},
+            json={"model": "openai/gpt-oss-20b", "max_tokens": 700,
+                  "messages": [{"role": "user", "content": f"Check this voice call message. Reply in {lang}. Give exactly in this dashboard format: **Verdict:** SAFE / SUSPICIOUS / SCAM. **Risk Score:** number/100. **What was said:** quote the full message. **Why it is fake or safe:** bullet points quoting exact words from the message and explaining why they are dangerous or safe. **Scam tactic used:** fear, urgency, greed, fake authority or None. **What to do:** 2 simple steps. Message: {text}"}]},
         )
         result3 = r.json()["choices"][0]["message"]["content"]
         if "SCAM" in result3:
@@ -117,9 +117,9 @@ if video:
         r = requests.post(
             "https://api.groq.com/openai/v1/chat/completions",
             headers={"Authorization": f"Bearer {st.secrets['GROQ_API_KEY']}"},
-            json={"model": "qwen/qwen3.8-27b", "max_tokens": 300,
+            json={"model": "qwen/qwen3.8-27b", "max_tokens": 700,
                   "messages": [{"role": "user", "content": [
-                      {"type": "text", "text": f"This is a frame from a video. Check if it looks fake, AI-generated, edited or a scam. First line SAFE, SUSPICIOUS or SCAM. Then 3 short reasons in simple {lang}."},
+                      {"type": "text", "text": f"This is a frame from a video. Reply in {lang}. Give exactly in this dashboard format: **Verdict:** SAFE / SUSPICIOUS / SCAM. **Risk Score:** number/100. **What is seen in the video:** describe it in one line. **Why it is fake or safe:** bullet points quoting exact words or describing exact things seen in the frame and explaining why they are dangerous or safe. **Scam tactic used:** fear, urgency, greed, fake authority, deepfake or None. **What to do:** 2 simple steps."},
                       {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + img}},
                   ]}]},
         )
