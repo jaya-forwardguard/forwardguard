@@ -42,4 +42,5 @@ if screenshot:
                       {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}}
                   ]}]},
         )
-        st.write(r.text)
+        result2 = r.json()["choices"][0]["message"]["content"]
+        st.write(result2)
