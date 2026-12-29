@@ -64,7 +64,7 @@ if audio:
             "https://api.groq.com/openai/v1/chat/completions",
             headers={"Authorization": f"Bearer {st.secrets['GROQ_API_KEY']}"},
             json={"model": "openai/gpt-oss-20b", "max_tokens": 300,
-                  "messages": [{"role": "user", "content": "Check this voice call message. First line SAFE, SUSPICIOUS or SCAM. Then 3 short reasons in simple "+lang+: " + text}]},
+                  "messages": [{"role": "user", "content": f"Check this voice call message. First line SAFE, SUSPICIOUS or SCAM. Then 3 short reasons in simple {lang}:  {text}]},
         )
         result3 = r.json()["choices"][0]["message"]["content"]
         if "SCAM" in result3:
@@ -93,7 +93,7 @@ if video:
             headers={"Authorization": f"Bearer {st.secrets['GROQ_API_KEY']}"},
             json={"model": "qwen/qwen3.8-27b", "max_tokens": 300,
                   "messages": [{"role": "user", "content": [
-                      {"type": "text", "text": "This is a frame from a video. Check if it looks fake, AI-generated, edited or a scam. First line SAFE, SUSPICIOUS or SCAM. Then 3 short reasons in simple "+lang+"},
+                      {"type": "text", "text": f"This is a frame from a video. Check if it looks fake, AI-generated, edited or a scam. First line SAFE, SUSPICIOUS or SCAM. Then 3 short reasons in simple {lang}."},
                       {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + img}},
                   ]}]},
         )
