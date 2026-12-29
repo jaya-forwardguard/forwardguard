@@ -26,9 +26,12 @@ if st.button("check") and msg:
         time.sleep(0.7)
     prompt = f"""You are ForwardGuard. Check this forwarded message.
 Reply in {lang} language (if Auto, use the message language).
-Give: 1) Verdict: SAFE / SUSPICIOUS / SCAM
-2) Why, in 2-3 simple lines
-3) What to do
+Give exactly in this dashboard format:
+**Verdict:** SAFE / SUSPICIOUS / SCAM
+**Risk Score:** number/100
+**Why it is fake or safe:** bullet points. For each point, quote the exact words from the message in "quotes" and explain why those words are dangerous or safe.
+**Scam tactic used:** name the tactic, like fear, urgency, greed, fake authority. If safe, write None.
+**What to do:** 2 simple steps
 
 Message: {msg}"""
     r = requests.post(
