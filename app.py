@@ -47,3 +47,27 @@ if screenshot:
             st.error(result2)
         else:
             st.success(result2)
+
+audio = st.file_uploader("Upload voice recording", type=["mp3", "wav", "m4a", "ogg"])
+if audio:
+    st.audio(audio)
+    if st.button("Check Voice"):
+        t = requests.post(
+            "https://api.groq.com/openai/v1/audio/transcriptions",
+            headers={"Authorization": f"Bearer {st.secrets['GROQ_API_KEY']}"},
+            files={"file": (audio.name, audio.getvalue())},
+            data={"model": "whisper-large-v3-turbo"},
+        )
+        text = t.json()["text"]
+        st.write("Voice lo cheppindi:", text)
+        r = requests.post(
+            "https://api.groq.com/openai/v1/chat/completions",
+            headers={"Authorization": f"Bearer {st.secrets['GROQ_API_KEY']}"},
+            json={"model": "openai/gpt-oss-20b", "max_tokens": 300,
+                  "messages": [{"role": "user", "content": "Check this voice call message. First line SAFE, SUSPICIOUS or SCAM. Then 3 short reasons in simple English: " + text}]},
+        )
+        result3 = r.json()["choices"][0]["message"]["content"]
+        if "SCAM" in result3:
+            st.error(result3)
+        else:
+            st.success(result3)
