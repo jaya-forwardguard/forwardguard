@@ -100,5 +100,7 @@ if video:
         result4 = r.json()["choices"][0]["message"]["content"]
         if "SCAM" in result4:
             st.error(result4)
+        elif "SUSPICIOUS" in result4:
+            st.warning(result4)
         else:
             st.success(result4)
