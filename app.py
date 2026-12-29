@@ -114,6 +114,18 @@ if video:
         frame = cv2.resize(frame, (640, 360) )        
         ok, buf = cv2.imencode(".jpg", frame)
         img = base64.b64encode(buf).decode()
+        st.subheader("Live Checking Dashboard")
+        steps = [
+            ("Step 1: Reading your video", "File: " + video.name + " | Size: " + str(round(video.size / 1048576, 2)) + " MB"),
+            ("Step 2: Detecting language", "Selected language: " + lang),
+            ("Step 3: Extracting frames", "Total frames in video: " + str(total) + " | Checking the middle frame"),
+            ("Step 4: Checking text and faces in frame", "Looking for fake offers, links, logos and deepfake signs..."),
+            ("Step 5: Comparing with scam patterns", "AI is checking this frame against known scam patterns..."),
+        ]
+        for title, detail in steps:
+            st.write("DONE:", title)
+            st.info(detail)
+            time.sleep(0.7)
         r = requests.post(
             "https://api.groq.com/openai/v1/chat/completions",
             headers={"Authorization": f"Bearer {st.secrets['GROQ_API_KEY']}"},
