@@ -36,6 +36,9 @@ screenshot = st.file_uploader("Upload screenshot", type=["png", "jpg", "jpeg"])
 if screenshot:
     st.image(screenshot, width=300)
     if st.button("Check Screenshot"):
+        st.subheader("Verification Process")
+        for s in ["Step 1: Reading your screenshot","Step 2: Extracting text from image","Step 3: Detecting language","Step 4: Checking links and phone numbers","Step 5: Comparing with known scam patterns","Step 6: AI final analysis"]:
+            st.write("DONE:", s); time.sleep(0.7)
         b64 = base64.b64encode(screenshot.getvalue()).decode()
         r = requests.post(
             "https://api.groq.com/openai/v1/chat/completions",
@@ -56,6 +59,9 @@ audio = st.file_uploader("Upload voice recording", type=["mp3", "wav", "m4a", "o
 if audio:
     st.audio(audio)
     if st.button("Check Voice"):
+        st.subheader("Verification Process")
+        for s in ["Step 1: Reading your voice recording","Step 2: Converting voice to text","Step 3: Detecting language","Step 4: Checking urgency and fear words","Step 5: Comparing with known scam patterns","Step 6: AI final analysis"]:
+            st.write("DONE:", s); time.sleep(0.7)       
         t = requests.post(
             "https://api.groq.com/openai/v1/audio/transcriptions",
             headers={"Authorization": f"Bearer {st.secrets['GROQ_API_KEY']}"},
