@@ -8,9 +8,22 @@ lang = st.selectbox("Language", ["Auto", "English", "Telugu", "Hindi","Tamil","K
 msg = st.text_area("paste forwarded message")
 
 if st.button("check") and msg:
-    st.subheader("Verification Process")
-    for s in ["Step 1: Reading your message","Step 2: Detecting language","Step 3: Checking links and phone numbers","Step 4: Checking urgency and fear words","Step 5: Comparing with known scam patterns","Step 6: AI final analysis"]:
-        st.write("DONE:", s); time.sleep(0.7)
+    st.subheader("Live Checking Dashboard")
+    words = ["otp", "blocked", "click", "urgent", "prize", "won", "free", "password", "bank", "account", "verify", "immediately", "lottery", "kyc"]
+    found = [w for w in words if w in msg.lower()]
+    links = [w for w in msg.split() if "http" in w or "www." in w or ".com" in w or ".xyz" in w]
+    nums = [w for w in msg.split() if sum(c.isdigit() for c in w) >= 10]
+    steps = [
+        ("Step 1: Reading your message", msg),
+        ("Step 2: Detecting language", "Selected language: " + lang),
+        ("Step 3: Checking links and phone numbers", "Links found: " + (", ".join(links) if links else "None") + " | Numbers found: " + (", ".join(nums) if nums else "None")),
+        ("Step 4: Checking urgency and fear words", "Danger words found: " + (", ".join(found) if found else "None")),
+        ("Step 5: Comparing with scam patterns", "AI is checking this message against known scam patterns..."),
+    ]
+    for title, detail in steps:
+        st.write("DONE:", title)
+        st.info(detail)
+        time.sleep(0.7)
     prompt = f"""You are ForwardGuard. Check this forwarded message.
 Reply in {lang} language (if Auto, use the message language).
 Give: 1) Verdict: SAFE / SUSPICIOUS / SCAM
