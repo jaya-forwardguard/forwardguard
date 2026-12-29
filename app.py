@@ -38,7 +38,7 @@ if screenshot:
             headers={"Authorization": f"Bearer {st.secrets['GROQ_API_KEY']}"},
             json={"model": "qwen/qwen3.8-27b", "max_tokens": 300,
                   "messages": [{"role": "user", "content": [
-                      {"type": "text", "text": "Read the message in this screenshot. First line SAFE, SUSPICIOUS or SCAM. Then 3 short reasons in simple "+lang+".},
+                      {"type": "text", "text": f"Read the message in this screenshot. First line SAFE, SUSPICIOUS or SCAM. Then 3 short reasons in simple {lang}."},
                       {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}}
                   ]}]},
         )
