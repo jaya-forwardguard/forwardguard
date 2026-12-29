@@ -97,7 +97,7 @@ if video:
                       {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + img}},
                   ]}]},
         )
-        result4 = r.json()["choices"][0]["message"]["content"]
+        result4 = str(r.json())
         if "SCAM" in result4:
             st.error(result4)
         else:
