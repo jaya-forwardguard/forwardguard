@@ -43,4 +43,7 @@ if screenshot:
                   ]}]},
         )
         result2 = r.json()["choices"][0]["message"]["content"]
-        st.write(result2)
+        if "SCAM" in result2:
+            st.error(result2)
+        else:
+            st.success(result2)
