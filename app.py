@@ -71,3 +71,33 @@ if audio:
             st.error(result3)
         else:
             st.success(result3)
+
+video = st.file_uploader("Upload video", type=["mp4", "mov", "avi", "mkv"])
+if video:
+    st.video(video)
+    if st.button("Check Video"):
+        import cv2, tempfile
+        with tempfile.NamedTemporaryFile(delete=False, suffix=".mp4") as f:
+            f.write(video.getvalue())
+            path = f.name
+        cap = cv2.VideoCapture(path)
+        total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        cap.set(cv2.CAP_PROP_POS_FRAMES, total // 2)
+        ok, frame = cap.read()
+        cap.release()
+        ok, buf = cv2.imencode(".jpg", frame)
+        img = base64.b64encode(buf).decode()
+        r = requests.post(
+            "https://api.groq.com/openai/v1/chat/completions",
+            headers={"Authorization": f"Bearer {st.secrets['GROQ_API_KEY']}"},
+            json={"model": "qwen/qwen3.6-27b", "max_tokens": 300,
+                  "messages": [{"role": "user", "content": [
+                      {"type": "text", "text": "This is a frame from a video. Check if it looks fake, AI-generated, edited or a scam. First line SAFE, SUSPICIOUS or SCAM. Then 3 short reasons in simple English."},
+                      {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + img}},
+                  ]}]},
+        )
+        result4 = r.json()["choices"][0]["message"]["content"]
+        if "SCAM" in result4:
+            st.error(result4)
+        else:
+            st.success(result4)
