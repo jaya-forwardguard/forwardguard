@@ -91,13 +91,13 @@ if video:
         r = requests.post(
             "https://api.groq.com/openai/v1/chat/completions",
             headers={"Authorization": f"Bearer {st.secrets['GROQ_API_KEY']}"},
-            json={"model": "qwen/qwen3.6-27b", "max_tokens": 300,
+            json={"model": "qwen/qwen3.8-27b", "max_tokens": 300,
                   "messages": [{"role": "user", "content": [
                       {"type": "text", "text": "This is a frame from a video. Check if it looks fake, AI-generated, edited or a scam. First line SAFE, SUSPICIOUS or SCAM. Then 3 short reasons in simple English."},
                       {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + img}},
                   ]}]},
         )
-        result4 = str(r.json())
+        result4 = r.json()["choices"][0]["message"]["content"]
         if "SCAM" in result4:
             st.error(result4)
         else:
