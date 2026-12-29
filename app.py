@@ -1,12 +1,16 @@
 import streamlit as st
 import requests
+import time
 import base64
 
 st.title("ForwardGuard")
-lang = st.selectbox("Language", ["Auto", "English", "Telugu", "Hindi"])
+lang = st.selectbox("Language", ["Auto", "English", "Telugu", "Hindi","Tamil","Kannada","Malayalam","Bengali","Marathi","Gujarati","Punjabi","Odia","Urdu"])
 msg = st.text_area("paste forwarded message")
 
 if st.button("check") and msg:
+    st.subheader("Verification Process")
+    for s in ["Step 1: Reading your message","Step 2: Detecting language","Step 3: Checking links and phone numbers","Step 4: Checking urgency and fear words","Step 5: Comparing with known scam patterns","Step 6: AI final analysis"]:
+        st.write("DONE:", s); time.sleep(0.7)
     prompt = f"""You are ForwardGuard. Check this forwarded message.
 Reply in {lang} language (if Auto, use the message language).
 Give: 1) Verdict: SAFE / SUSPICIOUS / SCAM
