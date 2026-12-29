@@ -85,6 +85,7 @@ if video:
         cap.set(cv2.CAP_PROP_POS_FRAMES, total // 2)
         ok, frame = cap.read()
         cap.release()
+        frame = cv2.resize(frame, (640, 360) )        
         ok, buf = cv2.imencode(".jpg", frame)
         img = base64.b64encode(buf).decode()
         r = requests.post(
