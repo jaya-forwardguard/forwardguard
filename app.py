@@ -36,7 +36,7 @@ if screenshot:
         r = requests.post(
             "https://api.groq.com/openai/v1/chat/completions",
             headers={"Authorization": f"Bearer {st.secrets['GROQ_API_KEY']}"},
-            json={"model": "meta-llama/llama-4-scout-17b-16e-instruct",
+            json={"model": "qwen/qwen3.6-27b",
                   "messages": [{"role": "user", "content": [
                       {"type": "text", "text": "Read the message in this screenshot. First line SAFE, SUSPICIOUS or SCAM. Then 3 short reasons in simple English."},
                       {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}}
