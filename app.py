@@ -59,9 +59,9 @@ if screenshot:
         r = requests.post(
             "https://api.groq.com/openai/v1/chat/completions",
             headers={"Authorization": f"Bearer {st.secrets['GROQ_API_KEY']}"},
-            json={"model": "qwen/qwen3.8-27b", "max_tokens": 300,
+            json={"model": "qwen/qwen3.8-27b", "max_tokens": 700,
                   "messages": [{"role": "user", "content": [
-                      {"type": "text", "text": f"Read the message in this screenshot. First line SAFE, SUSPICIOUS or SCAM. Then 3 short reasons in simple {lang}."},
+                      {"type": "text", "text": f"Read the message in this screenshot. Reply in {lang}. Give exactly in this dashboard format: **Verdict:** SAFE / SUSPICIOUS / SCAM. **Risk Score:** number/100. **Text found in screenshot:** quote the full message. **Why it is fake or safe:** bullet points quoting exact words from the screenshot and explaining why they are dangerous or safe. **Scam tactic used:** fear, urgency, greed, fake authority or None. **What to do:** 2 simple steps."},
                       {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}}
                   ]}]},
         )
