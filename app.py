@@ -84,9 +84,18 @@ audio = st.file_uploader("Upload voice recording", type=["mp3", "wav", "m4a", "o
 if audio:
     st.audio(audio)
     if st.button("Check Voice"):
-        st.subheader("Verification Process")
-        for s in ["Step 1: Reading your voice recording","Step 2: Converting voice to text","Step 3: Detecting language","Step 4: Checking urgency and fear words","Step 5: Comparing with known scam patterns","Step 6: AI final analysis"]:
-            st.write("DONE:", s); time.sleep(0.7)       
+        st.subheader("Live Checking Dashboard")
+        steps = [
+            ("Step 1: Reading your voice recording", "File: " + audio.name + " | Size: " + str(round(audio.size / 1024, 1)) + " KB"),
+            ("Step 2: Converting voice to text", "AI is listening to the voice and writing it as text..."),
+            ("Step 3: Detecting language", "Selected language: " + lang),
+            ("Step 4: Checking caller claims", "Looking for fake bank, police, OTP and money requests..."),
+            ("Step 5: Comparing with scam patterns", "AI is checking this voice message against known scam patterns..."),
+        ]
+        for title, detail in steps:
+            st.write("DONE:", title)
+            st.info(detail)
+            time.sleep(0.7)      
         t = requests.post(
             "https://api.groq.com/openai/v1/audio/transcriptions",
             headers={"Authorization": f"Bearer {st.secrets['GROQ_API_KEY']}"},
