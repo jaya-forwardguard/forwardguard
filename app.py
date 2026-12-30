@@ -49,7 +49,7 @@ Message: {msg}"""
         st.success(result)
 if "counted" not in st.session_state:
     try:
-        st.session_state.visitors = requests.get("https://api.counterapi.dev/v1/forwardguard-app/visits/up", timeout=5).json()["count"]
+                st.session_state.visitors = requests.get("https://countapi.mileshilliard.com/api/v1/hit/forwardguard-jaya-visits", timeout=5).json()["value"]
     except:
         st.session_state.visitors = "?"
     st.session_state.counted = True
