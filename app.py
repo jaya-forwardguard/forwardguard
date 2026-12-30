@@ -80,7 +80,7 @@ if screenshot:
         else:
             st.success(result2)
 
-audio = st.file_uploader("Upload voice recording", type=["mp3", "wav", "m4a", "ogg"])
+audio = st.file_uploader("Upload voice recording", type=["mp3", "wav", "m4a", "ogg","mpeg","mpga","mp4","webm"])
 if audio:
     st.audio(audio)
     if st.button("Check Voice"):
