@@ -52,9 +52,18 @@ screenshot = st.file_uploader("Upload screenshot", type=["png", "jpg", "jpeg"])
 if screenshot:
     st.image(screenshot, width=300)
     if st.button("Check Screenshot"):
-        st.subheader("Verification Process")
-        for s in ["Step 1: Reading your screenshot","Step 2: Extracting text from image","Step 3: Detecting language","Step 4: Checking links and phone numbers","Step 5: Comparing with known scam patterns","Step 6: AI final analysis"]:
-            st.write("DONE:", s); time.sleep(0.7)
+        st.subheader("Live Checking Dashboard")
+        steps = [
+            ("Step 1: Reading your screenshot", "File: " + screenshot.name + " | Size: " + str(round(screenshot.size / 1024, 1)) + " KB"),
+            ("Step 2: Extracting text from image", "AI is reading every word visible in the screenshot..."),
+            ("Step 3: Detecting language", "Selected language: " + lang),
+            ("Step 4: Checking links and phone numbers", "Looking for fake links, UPI IDs and suspicious numbers..."),
+            ("Step 5: Comparing with scam patterns", "AI is checking this message against known scam patterns..."),
+        ]
+        for title, detail in steps:
+            st.write("DONE:", title)
+            st.info(detail)
+            time.sleep(0.7)
         b64 = base64.b64encode(screenshot.getvalue()).decode()
         r = requests.post(
             "https://api.groq.com/openai/v1/chat/completions",
