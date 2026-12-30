@@ -47,15 +47,21 @@ Message: {msg}"""
         st.warning(result)
     else:
         st.success(result)
-
-screenshot = st.file_uploader("Upload screenshot", type=["png", "jpg", "jpeg"])
-if screenshot:
-    st.image(screenshot, width=300)
-    if st.button("Check Screenshot"):
+if "counted" not in st.session_state:
+    try:
+        st.session_state.visitors = requests.get("https://api.counterapi.dev/v1/forwardguard-app/visits/up", timeout=5).json()["count"]
+    except:
+        st.session_state.visitors = "?"
+    st.session_state.counted = True
+st.metric("Total Visitors", st.session_state.visitors)
+image= st.file_uploader("Upload image", type=["png", "jpg", "jpeg","webp","gif"])
+if image:
+    st.image(image, width=300)
+    if st.button("Check image"):
         st.subheader("Live Checking Dashboard")
         steps = [
-            ("Step 1: Reading your screenshot", "File: " + screenshot.name + " | Size: " + str(round(screenshot.size / 1024, 1)) + " KB"),
-            ("Step 2: Extracting text from image", "AI is reading every word visible in the screenshot..."),
+            ("Step 1: Reading your image", "File: " + image.name + " | Size: " + str(round(image.size / 1024, 1)) + " KB"),
+            ("Step 2: Extracting text from image", "AI is reading every word visible in the image..."),
             ("Step 3: Detecting language", "Selected language: " + lang),
             ("Step 4: Checking links and phone numbers", "Looking for fake links, UPI IDs and suspicious numbers..."),
             ("Step 5: Comparing with scam patterns", "AI is checking this message against known scam patterns..."),
@@ -64,7 +70,7 @@ if screenshot:
             st.write("DONE:", title)
             st.info(detail)
             time.sleep(0.7)
-        b64 = base64.b64encode(screenshot.getvalue()).decode()
+        b64 = base64.b64encode(image.getvalue()).decode()
         r = requests.post(
             "https://api.groq.com/openai/v1/chat/completions",
             headers={"Authorization": f"Bearer {st.secrets['GROQ_API_KEY']}"},
