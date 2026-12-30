@@ -7,7 +7,10 @@ st.title("ForwardGuard")
 lang = st.selectbox("Language", ["Auto", "English", "Telugu", "Hindi","Tamil","Kannada","Malayalam","Bengali","Marathi","Gujarati","Punjabi","Odia","Urdu"])
 msg = st.text_area("paste forwarded message")
 
-if st.button("check") and msg:
+check = st.button("check")
+if check and not any(c.isalnum() for c in msg):
+    st.warning("Please enter a valid message to check.")
+elif check:
     st.subheader("Live Checking Dashboard")
     words = ["otp", "blocked", "click", "urgent", "prize", "won", "free", "password", "bank", "account", "verify", "immediately", "lottery", "kyc"]
     found = [w for w in words if w in msg.lower()]
